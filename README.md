@@ -1,0 +1,15 @@
+# React Multiple Image Form Manager and React Hook Form
+
+[Commitkin](https://www.commitkin.com) runs this package’s TypeScript check against [React Hook Form’s FieldArray export](https://github.com/commitkin/demo-react-hook-form) for maintainers of the two projects. This independent historical replay retains the original MIT license.
+
+## What runs
+
+The unchanged src directory, tsconfig.json and `npm run typecheck` script come from the [July 26 dependency update](https://github.com/curry-battle/react-multiple-image-form-manager/tree/ce4beb7cdd4f4583368efc7c6b78470788eb76a1/packages/react-multiple-image-form-manager). The [July 17 adapter](https://github.com/curry-battle/react-multiple-image-form-manager/commit/878543046a6d63838e03b8f8523d9f1e08c28b3b) postdates the July 14 upstream change. The update moved React Hook Form from 7.65.0 to 7.82.0 without changing the adapter from [the parent](https://github.com/curry-battle/react-multiple-image-form-manager/tree/f17f84710164d80c14363c49146e613e2353160c). We exclude the [later workaround](https://github.com/curry-battle/react-multiple-image-form-manager/commit/876bd4e627422f770e5b1d5d0a92a34d23fe5817).
+
+The [downstream report](https://github.com/curry-battle/react-multiple-image-form-manager/pull/19#issuecomment-5117655216) links the failure to the root export. The [failed CI job](https://github.com/curry-battle/react-multiple-image-form-manager/actions/runs/30205271038/job/89802120022) has expired logs. Its retained annotations list two value-as-type errors at 28:4 and 29:19, an unused import at 4:2 and two separate Vitest spy portability diagnostics about setupBrowserMocks. The annotations use a generic .github path. This replay checks only the package’s src tree with `tsc --noEmit`. It excludes declaration bundling, examples, browser tests and the rest of CI. The Vitest diagnostics do not occur in this check.
+
+## How to repeat it
+
+We extracted the package from the pnpm workspace, reconstructed a standalone npm v3 lock using the July 26 registry cutoff, pinned React and React DOM to 19.2.7 and included the workspace’s Node and React DOM types and Playwright. We relaxed only the target dev dependency to ^7.81.0 so npm accepts the two source builds. The discovery lock still selects 7.82.0. Transitive dependencies can differ from the original workspace.
+
+Use the workflow’s Linux x64 Node image and npm 11.21.3. For each fresh checkout, replace the single locked react-hook-form entry with the producer tarball’s path, integrity, actual version and dependency metadata, then run `npm ci --include=dev`. Commitkin does this offline and verifies all packed files and the other installed dependencies. The setup script prints TypeScript’s resolution trace for the adapter and hashes the archive and declarations. The Node reporter adapter `node --test --test-isolation=none demo/typecheck.mjs` forwards the original package command’s exit status and diagnostics without adding assertions or changing source. For the separate control, rebuild the candidate with only the upstream fix as described in the producer README and repeat in a clean checkout.
