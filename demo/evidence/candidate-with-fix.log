@@ -1,0 +1,44 @@
+Separate local control on Linux x86_64, independent of the hosted check
+React Hook Form 2f7c1c5cdf57cc9185554542f8118fdbf382032a (demo 7fa7690ae9055691c47931c136b0ad6f74683f4a)
+Applied only src/fieldArray.tsx from ab77353c6617c14c53f9548d556f81f60e5e0875 (PR 13619).
+Rebuilt with the frozen producer lock, pnpm 11.7.0, TypeScript 6.0.3 and Rollup 4.62.0.
+Kept the 7.81.0 manifest version. See the producer README for packing commands.
+The resulting dist/fieldArray.d.ts matches the npm 7.84.0 declaration byte for byte.
+7.84.0 also changes FormState exports in dist/index.d.ts. This control excludes those changes.
+
+Consumer archive 46717e941290e6cbd52c94c9a872986b36896ad7
+Original consumer ce4beb7cdd4f4583368efc7c6b78470788eb76a1
+Shared src Git tree 76f588001d8501c6dc89181751409fe5674bd59d
+Reconstructed package-lock.json SHA-256 ace3a3f203fe0da81eb296cfb998748ea1c7806b339b08187778b95996d92802
+Image node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f
+Commitkin runner/assets/suite.mjs at 6b9a4cb157a382965a4b4806b3a4ab1810fbcf88
+Fresh offline install, setup sh demo/provenance.sh
+node --test --test-isolation=none demo/typecheck.mjs
+The sole result represents npm run typecheck (tsc --noEmit) on the original package.
+Output from the tool versions onward, excluding npm install notices
+v26.14.0
+11.21.3
+Version 7.0.2
+Linux x86_64
+b0cd5b9a17b7d98e86171e391615240d6a57f4cf2679e5cff014d2d2bb899555  tsconfig.json
+b2604da8797b63eb4a33b7fb8a63a48e1534696c936a4c1dc0ca037e20d1c434  src/react-hook-form/useRhfImageFieldAdapter.ts
+d2a6d7668365b6915c5c44bf0fb094cd9167e89274f05adc879dcb8388783ee0  /inputs/change.tgz
+======== Resolving module 'react-hook-form' from '/work/src/react-hook-form/useRhfImageFieldAdapter.ts'. ========
+======== Module name 'react-hook-form' was successfully resolved to '/work/node_modules/react-hook-form/dist/index.d.ts' with Package ID 'react-hook-form/dist/index.d.ts@7.81.0+react@19.2.7'. ========
+218dad37d9a305f7b96277b40c74fd943638fc64ff3cf70eac40cc8ca59e1619  index.d.ts
+30eeee4e971aa250050f38cc9f38d22e8bb3b3478c86118f673667cb862927d1  fieldArray.d.ts
+d01ed438126ead09b92546ad5cafe5dbf72a1e4b2291e761a621ec3cacd70c8c  types/fieldArray.d.ts
+export { FieldArray } from './fieldArray';
+export * from './types';
+type FieldArray<TFieldValues extends FieldValues = FieldValues, TFieldArrayName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>> = FieldArrayType<TFieldValues, TFieldArrayName>;
+declare const FieldArray: <TFieldValues extends FieldValues = FieldValues, TName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>, TKeyName extends string = "id">(props: FieldArrayProps<TFieldValues, TName, TKeyName>) => import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
+export { FieldArray };
+export type FieldArray<TFieldValues extends FieldValues = FieldValues, TFieldArrayName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>> = FieldArrayPathValue<TFieldValues, TFieldArrayName> extends ReadonlyArray<infer U> | null | undefined ? U : never;
+COMMITKIN_PACKAGE {"artifact":"d2a6d7668365b6915c5c44bf0fb094cd9167e89274f05adc879dcb8388783ee0","installed":"d2a6d7668365b6915c5c44bf0fb094cd9167e89274f05adc879dcb8388783ee0","dependencies":"2265bdedd80a58f322db38144485a30b045280b2d3071283f9cf9f56639bb96e"}
+COMMITKIN_TEST_START
+
+> @curry-battle/react-multiple-image-form-manager@0.1.0 typecheck
+> tsc --noEmit
+
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+exit 0

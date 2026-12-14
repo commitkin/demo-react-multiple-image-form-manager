@@ -1,0 +1,97 @@
+Production Commitkin App 2043789, check 151692742350 on commitkin/demo-react-hook-form/pull/1
+Base aefd963f63efb65d4b28442b2b253b6f3fa1f915 from 937828856fc5bab74a61b5eba03de248c4aca20b
+Head 7fa7690ae9055691c47931c136b0ad6f74683f4a from 2f7c1c5cdf57cc9185554542f8118fdbf382032a
+Proposed merge a3e3bba7e2ec1bcbebb98758bcb49919b6f3ef73 with the same Git tree as the head
+Production comparison 01a274ce-be56-7d74-a6db-24ebe8f70073
+Consumer commitkin/demo-react-multiple-image-form-manager at 46717e941290e6cbd52c94c9a872986b36896ad7
+Workflow 49300941621, execution 01a274ce-be73-777e-a5da-3f72a2ad83c0
+Image node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f
+Reconstructed package-lock.json SHA-256 ace3a3f203fe0da81eb296cfb998748ea1c7806b339b08187778b95996d92802
+Original consumer ce4beb7cdd4f4583368efc7c6b78470788eb76a1, unchanged package src tree 76f588001d8501c6dc89181751409fe5674bd59d
+The July 17 adapter postdates the July 14 change. The July 26 update precedes the workaround.
+This package typecheck excludes the workspace build and its separate Vitest spy diagnostics.
+node --test --test-isolation=none demo/typecheck.mjs reports npm run typecheck as one result.
+Each excerpt runs from tool versions to the Node result. Actions prefixes and setup chatter omitted.
+
+BASE
+v26.14.0
+11.21.3
+Version 7.0.2
+Linux x86_64
+b0cd5b9a17b7d98e86171e391615240d6a57f4cf2679e5cff014d2d2bb899555  tsconfig.json
+b2604da8797b63eb4a33b7fb8a63a48e1534696c936a4c1dc0ca037e20d1c434  src/react-hook-form/useRhfImageFieldAdapter.ts
+ed95736a0a97dc27eb0d4220d90d8a14fe63c26ea437986152a947009acab079  /inputs/change.tgz
+======== Resolving module 'react-hook-form' from '/work/src/react-hook-form/useRhfImageFieldAdapter.ts'. ========
+======== Module name 'react-hook-form' was successfully resolved to '/work/node_modules/react-hook-form/dist/index.d.ts' with Package ID 'react-hook-form/dist/index.d.ts@7.81.0+react@19.2.7'. ========
+fa82734ab10364a287b7620c44af09e27e7c440e40f95de2db219af1afe63b9e  index.d.ts
+9299687d0404945505d0bdf65b86ea582a215f1eb08d38f60a04504561327822  fieldArray.d.ts
+d01ed438126ead09b92546ad5cafe5dbf72a1e4b2291e761a621ec3cacd70c8c  types/fieldArray.d.ts
+export * from './types';
+declare const FieldArray: <TFieldValues extends FieldValues = FieldValues, TName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>, TKeyName extends string = "id">(props: FieldArrayProps<TFieldValues, TName, TKeyName>) => import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
+export { FieldArray };
+export type FieldArray<TFieldValues extends FieldValues = FieldValues, TFieldArrayName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>> = FieldArrayPathValue<TFieldValues, TFieldArrayName> extends ReadonlyArray<infer U> | null | undefined ? U : never;
+COMMITKIN_PACKAGE {"artifact":"ed95736a0a97dc27eb0d4220d90d8a14fe63c26ea437986152a947009acab079","installed":"ed95736a0a97dc27eb0d4220d90d8a14fe63c26ea437986152a947009acab079","dependencies":"2265bdedd80a58f322db38144485a30b045280b2d3071283f9cf9f56639bb96e"}
+COMMITKIN_TEST_START
+
+> @curry-battle/react-multiple-image-form-manager@0.1.0 typecheck
+> tsc --noEmit
+
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+
+CANDIDATE
+v26.14.0
+11.21.3
+Version 7.0.2
+Linux x86_64
+b0cd5b9a17b7d98e86171e391615240d6a57f4cf2679e5cff014d2d2bb899555  tsconfig.json
+b2604da8797b63eb4a33b7fb8a63a48e1534696c936a4c1dc0ca037e20d1c434  src/react-hook-form/useRhfImageFieldAdapter.ts
+6ca7ae60246d57730ec015728a2b89f65b60f6197bab9c6767da96d4fe90203e  /inputs/change.tgz
+======== Resolving module 'react-hook-form' from '/work/src/react-hook-form/useRhfImageFieldAdapter.ts'. ========
+======== Module name 'react-hook-form' was successfully resolved to '/work/node_modules/react-hook-form/dist/index.d.ts' with Package ID 'react-hook-form/dist/index.d.ts@7.81.0+react@19.2.7'. ========
+218dad37d9a305f7b96277b40c74fd943638fc64ff3cf70eac40cc8ca59e1619  index.d.ts
+9299687d0404945505d0bdf65b86ea582a215f1eb08d38f60a04504561327822  fieldArray.d.ts
+d01ed438126ead09b92546ad5cafe5dbf72a1e4b2291e761a621ec3cacd70c8c  types/fieldArray.d.ts
+export { FieldArray } from './fieldArray';
+export * from './types';
+declare const FieldArray: <TFieldValues extends FieldValues = FieldValues, TName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>, TKeyName extends string = "id">(props: FieldArrayProps<TFieldValues, TName, TKeyName>) => import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
+export { FieldArray };
+export type FieldArray<TFieldValues extends FieldValues = FieldValues, TFieldArrayName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>> = FieldArrayPathValue<TFieldValues, TFieldArrayName> extends ReadonlyArray<infer U> | null | undefined ? U : never;
+COMMITKIN_PACKAGE {"artifact":"6ca7ae60246d57730ec015728a2b89f65b60f6197bab9c6767da96d4fe90203e","installed":"6ca7ae60246d57730ec015728a2b89f65b60f6197bab9c6767da96d4fe90203e","dependencies":"2265bdedd80a58f322db38144485a30b045280b2d3071283f9cf9f56639bb96e"}
+COMMITKIN_TEST_START
+
+> @curry-battle/react-multiple-image-form-manager@0.1.0 typecheck
+> tsc --noEmit
+
+src/react-hook-form/useRhfImageFieldAdapter.ts(4,2): error TS6196: 'FieldArray' is declared but never used.
+src/react-hook-form/useRhfImageFieldAdapter.ts(28,4): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?
+src/react-hook-form/useRhfImageFieldAdapter.ts(29,19): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?
+COMMITKIN_RESULTS {"passed":0,"failures":["/work/demo/typecheck.mjs npm run typecheck Error > @curry-battle/react-multiple-image-form-manager@0.1.0 typecheck\n> tsc --noEmit\n\nsrc/react-hook-form/useRhfImageFieldAdapter.ts(4,2): error TS6196: 'FieldArray' is declared but never used.\nsrc/react-hook-form/useRhfImageFieldAdapter.ts(28,4): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?\nsrc/react-hook-form/useRhfImageFieldAdapter.ts(29,19): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?"]}
+
+RETRY
+v26.14.0
+11.21.3
+Version 7.0.2
+Linux x86_64
+b0cd5b9a17b7d98e86171e391615240d6a57f4cf2679e5cff014d2d2bb899555  tsconfig.json
+b2604da8797b63eb4a33b7fb8a63a48e1534696c936a4c1dc0ca037e20d1c434  src/react-hook-form/useRhfImageFieldAdapter.ts
+6ca7ae60246d57730ec015728a2b89f65b60f6197bab9c6767da96d4fe90203e  /inputs/change.tgz
+======== Resolving module 'react-hook-form' from '/work/src/react-hook-form/useRhfImageFieldAdapter.ts'. ========
+======== Module name 'react-hook-form' was successfully resolved to '/work/node_modules/react-hook-form/dist/index.d.ts' with Package ID 'react-hook-form/dist/index.d.ts@7.81.0+react@19.2.7'. ========
+218dad37d9a305f7b96277b40c74fd943638fc64ff3cf70eac40cc8ca59e1619  index.d.ts
+9299687d0404945505d0bdf65b86ea582a215f1eb08d38f60a04504561327822  fieldArray.d.ts
+d01ed438126ead09b92546ad5cafe5dbf72a1e4b2291e761a621ec3cacd70c8c  types/fieldArray.d.ts
+export { FieldArray } from './fieldArray';
+export * from './types';
+declare const FieldArray: <TFieldValues extends FieldValues = FieldValues, TName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>, TKeyName extends string = "id">(props: FieldArrayProps<TFieldValues, TName, TKeyName>) => import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
+export { FieldArray };
+export type FieldArray<TFieldValues extends FieldValues = FieldValues, TFieldArrayName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>> = FieldArrayPathValue<TFieldValues, TFieldArrayName> extends ReadonlyArray<infer U> | null | undefined ? U : never;
+COMMITKIN_PACKAGE {"artifact":"6ca7ae60246d57730ec015728a2b89f65b60f6197bab9c6767da96d4fe90203e","installed":"6ca7ae60246d57730ec015728a2b89f65b60f6197bab9c6767da96d4fe90203e","dependencies":"2265bdedd80a58f322db38144485a30b045280b2d3071283f9cf9f56639bb96e"}
+COMMITKIN_TEST_START
+
+> @curry-battle/react-multiple-image-form-manager@0.1.0 typecheck
+> tsc --noEmit
+
+src/react-hook-form/useRhfImageFieldAdapter.ts(4,2): error TS6196: 'FieldArray' is declared but never used.
+src/react-hook-form/useRhfImageFieldAdapter.ts(28,4): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?
+src/react-hook-form/useRhfImageFieldAdapter.ts(29,19): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?
+COMMITKIN_RESULTS {"passed":0,"failures":["/work/demo/typecheck.mjs npm run typecheck Error > @curry-battle/react-multiple-image-form-manager@0.1.0 typecheck\n> tsc --noEmit\n\nsrc/react-hook-form/useRhfImageFieldAdapter.ts(4,2): error TS6196: 'FieldArray' is declared but never used.\nsrc/react-hook-form/useRhfImageFieldAdapter.ts(28,4): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?\nsrc/react-hook-form/useRhfImageFieldAdapter.ts(29,19): error TS2749: 'FieldArray' refers to a value, but is being used as a type here. Did you mean 'typeof FieldArray'?"]}
